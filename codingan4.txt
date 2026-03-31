@@ -1,0 +1,243 @@
+No 1
+
+import cv2
+import matplotlib.pyplot as plt
+
+# Membaca gambar dengan nama file yang benar
+img = cv2.imread("rabbit.jpeg")   # gunakan .jpeg sesuai file di folder
+if img is None:
+    print("❌ Gambar tidak ditemukan, cek nama file dan lokasi!")
+else:
+    # Konversi BGR (default OpenCV) ke RGB
+    img_rgb = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+
+    # 1. Konversi RGB ke Grayscale
+    gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+
+    # Menampilkan hasil
+    plt.figure(figsize=(10,5))
+
+    plt.subplot(1,2,1)
+    plt.imshow(img_rgb)
+    plt.title("Original RGB")
+    plt.axis("off")
+
+    plt.subplot(1,2,2)
+    plt.imshow(gray, cmap="gray")
+    plt.title("Grayscale")
+    plt.axis("off")
+
+    plt.show()
+
+
+No 2
+
+import cv2
+import matplotlib.pyplot as plt
+
+# Membaca gambar (rabbit.jpeg)
+img = cv2.imread("rabbit.jpeg")
+if img is None:
+    print("❌ Gambar tidak ditemukan, cek nama file dan lokasi!")
+else:
+    # Konversi ke Grayscale
+    gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+
+    # 2. Konversi Grayscale ke Biner (threshold = 127)
+    _, binary = cv2.threshold(gray, 127, 255, cv2.THRESH_BINARY)
+
+    # Menampilkan hasil
+    plt.figure(figsize=(10,5))
+
+    plt.subplot(1,2,1)
+    plt.imshow(gray, cmap="gray")
+    plt.title("Grayscale")
+    plt.axis("off")
+
+    plt.subplot(1,2,2)
+    plt.imshow(binary, cmap="gray")
+    plt.title("Binary (Threshold=127)")
+    plt.axis("off")
+
+    plt.show()
+
+
+No 3
+
+import cv2
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Membaca gambar (rabbit.jpeg)
+img = cv2.imread("rabbit.jpeg")
+if img is None:
+    print("❌ Gambar tidak ditemukan, cek nama file dan lokasi!")
+else:
+    # Konversi ke Grayscale
+    gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+
+    # 3. Konversi Grayscale ke M-bit (contoh 4-bit)
+    # 2^4 = 16 level, jadi setiap pixel dibagi 16 lalu dikalikan lagi 16
+    mbit = np.floor_divide(gray, 16) * 16
+
+    # Menampilkan hasil
+    plt.figure(figsize=(10,5))
+
+    plt.subplot(1,2,1)
+    plt.imshow(gray, cmap="gray")
+    plt.title("Grayscale (8-bit)")
+    plt.axis("off")
+
+    plt.subplot(1,2,2)
+    plt.imshow(mbit, cmap="gray")
+    plt.title("Grayscale ke 4-bit")
+    plt.axis("off")
+
+    plt.show()
+
+
+No 4
+
+import cv2
+import matplotlib.pyplot as plt
+
+# Membaca gambar (rabbit.jpeg)
+img = cv2.imread("rabbit.jpeg")
+if img is None:
+    print("❌ Gambar tidak ditemukan, cek nama file dan lokasi!")
+else:
+    # Konversi ke RGB agar tampil benar di matplotlib
+    img_rgb = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+
+    # 4. Image dengan Brightness (ditambah 50)
+    brightness = cv2.convertScaleAbs(img_rgb, alpha=1, beta=50)
+
+    # Menampilkan hasil
+    plt.figure(figsize=(10,5))
+
+    plt.subplot(1,2,1)
+    plt.imshow(img_rgb)
+    plt.title("Original RGB")
+    plt.axis("off")
+
+    plt.subplot(1,2,2)
+    plt.imshow(brightness)
+    plt.title("Brightness +50")
+    plt.axis("off")
+
+    plt.show()
+
+
+No 5
+
+import cv2
+import matplotlib.pyplot as plt
+
+# Membaca gambar (rabbit.jpeg)
+img = cv2.imread("rabbit.jpeg")
+if img is None:
+    print("❌ Gambar tidak ditemukan, cek nama file dan lokasi!")
+else:
+    # Konversi ke RGB agar tampil benar di matplotlib
+    img_rgb = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+
+    # 5. Image dengan Contrast (dikali 1.5)
+    contrast = cv2.convertScaleAbs(img_rgb, alpha=1.5, beta=0)
+
+    # Menampilkan hasil
+    plt.figure(figsize=(10,5))
+
+    plt.subplot(1,2,1)
+    plt.imshow(img_rgb)
+    plt.title("Original RGB")
+    plt.axis("off")
+
+    plt.subplot(1,2,2)
+    plt.imshow(contrast)
+    plt.title("Contrast x1.5")
+    plt.axis("off")
+
+    plt.show()
+
+
+No 6
+
+import cv2
+import matplotlib.pyplot as plt
+
+# Membaca gambar (rabbit.jpeg)
+img = cv2.imread("rabbit.jpeg")
+if img is None:
+    print("❌ Gambar tidak ditemukan, cek nama file dan lokasi!")
+else:
+    # Konversi ke Grayscale
+    gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+
+    # 6. Image Grayscale to Histogram
+    plt.figure(figsize=(12,5))
+
+    # Tampilkan gambar grayscale
+    plt.subplot(1,2,1)
+    plt.imshow(gray, cmap="gray")
+    plt.title("Grayscale Image")
+    plt.axis("off")
+
+    # Tampilkan histogram
+    plt.subplot(1,2,2)
+    plt.hist(gray.ravel(), 256, [0,256], color='black')
+    plt.title("Histogram Grayscale")
+    plt.xlabel("Intensitas Pixel (0-255)")
+    plt.ylabel("Jumlah Pixel")
+
+    plt.show()
+
+
+No 7
+
+import cv2
+import matplotlib.pyplot as plt
+
+# Membaca gambar (rabbit.jpeg)
+img = cv2.imread("rabbit.jpeg")
+if img is None:
+    print("❌ Gambar tidak ditemukan, cek nama file dan lokasi!")
+else:
+    # Konversi ke Grayscale
+    gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+
+    # 7. Histogram Equalization
+    equalized = cv2.equalizeHist(gray)
+
+    # Menampilkan hasil
+    plt.figure(figsize=(12,5))
+
+    # Gambar grayscale asli
+    plt.subplot(1,2,1)
+    plt.imshow(gray, cmap="gray")
+    plt.title("Grayscale Original")
+    plt.axis("off")
+
+    # Gambar setelah equalization
+    plt.subplot(1,2,2)
+    plt.imshow(equalized, cmap="gray")
+    plt.title("Histogram Equalization")
+    plt.axis("off")
+
+    plt.show()
+
+    # Menampilkan histogram sebelum dan sesudah
+    plt.figure(figsize=(12,5))
+
+    plt.subplot(1,2,1)
+    plt.hist(gray.ravel(), 256, [0,256], color='black')
+    plt.title("Histogram Grayscale Original")
+    plt.xlabel("Intensitas")
+    plt.ylabel("Jumlah Pixel")
+
+    plt.subplot(1,2,2)
+    plt.hist(equalized.ravel(), 256, [0,256], color='black')
+    plt.title("Histogram Setelah Equalization")
+    plt.xlabel("Intensitas")
+    plt.ylabel("Jumlah Pixel")
+
+    plt.show()
